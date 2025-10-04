@@ -5,6 +5,7 @@
 #include <juce_graphics/juce_graphics.h>
 
 #include "PluginProcessor.h"
+#include "BinaryData.h"
 
 extern const String localDevServerAddress;
 
@@ -69,12 +70,12 @@ private:
 
 static ZipFile* getZipFile()
 {
-    static MemoryInputStream * stream = nullptr;
+    static auto stream = std::make_unique<juce::MemoryInputStream>(BinaryData::gui_zip, BinaryData::gui_zipSize, false);
 
     if (stream == nullptr)
         return nullptr;
 
-    static ZipFile f { stream, false };
+    static ZipFile f { stream.get(), false };
     return &f;
 }
 
@@ -158,7 +159,7 @@ WebViewPluginAudioProcessorEditor::WebViewPluginAudioProcessorEditor (PluginProc
     // webComponent.goToURL (localDevServerAddress);
     webComponent.goToURL (WebBrowserComponent::getResourceProviderRoot());
 
-    setSize (500, 500);
+    setSize (1500, 400);
 }
 
 //==============================================================================
