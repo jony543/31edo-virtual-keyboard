@@ -1,11 +1,13 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import { usePluginEvent } from './utils/plugin';
 
 function App() {
+  const notes = usePluginEvent("notes");
   return (
     <>
     <h2>31-EDO Keyboard</h2>
+    <p>{notes}</p>
     <div className="keyboard">
       <div className="ivory" id="note0">
         <label><span className="note">C</span></label>

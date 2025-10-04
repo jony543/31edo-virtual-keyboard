@@ -15,7 +15,8 @@
     "react-dom": "^19.2.0",
     "react-scripts": "5.0.1",
     "typescript": "^4.9.5",
-    "web-vitals": "^2.1.4"
+    "web-vitals": "^2.1.4",
+    "juce-framework-frontend": "file:../JUCE/modules/juce_gui_extra/native/javascript"
   },
   "scripts": {
     "start": "BROWSER=none react-scripts start",

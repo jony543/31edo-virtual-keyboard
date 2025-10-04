@@ -51,5 +51,6 @@ public:
     AudioProcessorEditor* createEditor() override;
 
 private:
+    friend class WebViewPluginAudioProcessorEditor;
     BigInteger notes;
 };

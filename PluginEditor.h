@@ -21,10 +21,13 @@ struct SinglePageBrowser : WebBrowserComponent
 };
 
 //==============================================================================
-class WebViewPluginAudioProcessorEditor  : public AudioProcessorEditor
+class WebViewPluginAudioProcessorEditor  : public AudioProcessorEditor, ChangeListener
 {
 public:
     explicit WebViewPluginAudioProcessorEditor (PluginProcessor&);
+    ~WebViewPluginAudioProcessorEditor() override {
+        processorRef.removeChangeListener(this);
+    }
 
     std::optional<WebBrowserComponent::Resource> getResource (const String& url);
 
@@ -37,12 +40,13 @@ public:
         return controlParameterIndexReceiver.getControlParameterIndex();
     }
 
+    void changeListenerCallback (ChangeBroadcaster* source) override {
+        ignoreUnused(source);
+        webComponent.emitEventIfBrowserIsVisible("notes", processorRef.notes.toString(16));
+    }
+
 private:
     PluginProcessor& processorRef;
-
-    WebSliderRelay       cutoffSliderRelay    { "cutoffSlider" };
-    WebToggleButtonRelay muteToggleRelay      { "muteToggle" };
-    WebComboBoxRelay     filterTypeComboRelay { "filterTypeCombo" };
 
     WebControlParameterIndexReceiver controlParameterIndexReceiver;
 
@@ -51,9 +55,6 @@ private:
                                          .withWinWebView2Options (WebBrowserComponent::Options::WinWebView2{}
                                                                       .withUserDataFolder (File::getSpecialLocation (File::SpecialLocationType::tempDirectory)))
                                          .withNativeIntegrationEnabled()
-                                         .withOptionsFrom (cutoffSliderRelay)
-                                         .withOptionsFrom (muteToggleRelay)
-                                         .withOptionsFrom (filterTypeComboRelay)
                                          .withOptionsFrom (controlParameterIndexReceiver)
                                          .withNativeFunction ("sayHello", [](auto& var, auto complete)
                                                               {
@@ -154,6 +155,7 @@ bool SinglePageBrowser::pageAboutToLoad (const String& newURL)
 WebViewPluginAudioProcessorEditor::WebViewPluginAudioProcessorEditor (PluginProcessor& p)
     : AudioProcessorEditor (&p), processorRef (p)
 {
+    processorRef.addChangeListener(this);
     addAndMakeVisible (webComponent);
 
     // webComponent.goToURL (localDevServerAddress);
