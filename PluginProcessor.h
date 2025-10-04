@@ -47,8 +47,8 @@ public:
     void getStateInformation (MemoryBlock& destData) override { ignoreUnused(destData); }
     void setStateInformation (const void* data, int sizeInBytes) override { ignoreUnused(data, sizeInBytes); }
 
-    AudioProcessorEditor* createEditor() override { return nullptr; }
-    bool hasEditor() const override { return false; }
+    bool hasEditor() const override { return true; }
+    AudioProcessorEditor* createEditor() override;
 
 private:
     BigInteger notes;

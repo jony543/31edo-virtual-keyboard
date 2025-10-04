@@ -5,6 +5,7 @@ project(VirtualKetboard31EDO VERSION 0.0.1)
 add_subdirectory(JUCE)                    # If you've put JUCE in a subdirectory called JUCE
 
 juce_add_plugin(VirtualKetboard31EDO
+    NEEDS_WEB_BROWSER TRUE
     # VERSION ...                               # Set this if the plugin version is different to the project version
     # ICON_BIG ...                              # ICON_* arguments specify a path to an image file to use as an icon for the Standalone
     # ICON_SMALL ...
@@ -27,7 +28,7 @@ target_sources(VirtualKetboard31EDO PRIVATE main.cpp)
 target_compile_definitions(VirtualKetboard31EDO
     PUBLIC
         # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
-        JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
+        JUCE_WEB_BROWSER=1  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
         JUCE_USE_CURL=0     # If you remove this, add `NEEDS_CURL TRUE` to the `juce_add_plugin` call
         JUCE_VST3_CAN_REPLACE_VST2=0)
 
@@ -40,6 +41,9 @@ target_link_libraries(VirtualKetboard31EDO
         juce::juce_events
         juce::juce_core
         juce::juce_audio_processors
+        juce::juce_graphics
+        juce::juce_gui_basics
+        juce::juce_gui_extra
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
