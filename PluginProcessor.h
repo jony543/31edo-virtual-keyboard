@@ -38,7 +38,7 @@ public:
     }
     double getTailLengthSeconds() const override { return 0.0; }
     bool acceptsMidi() const override { return true; }
-    bool producesMidi() const override { return true; }
+    bool producesMidi() const override { return false; }
     int getNumPrograms() override { return 1; }
     int getCurrentProgram() override { return 0; }
     void setCurrentProgram (int index) override { ignoreUnused(index); }

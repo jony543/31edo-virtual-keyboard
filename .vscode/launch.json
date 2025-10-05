@@ -15,5 +15,17 @@
             "environment": [],
             "externalConsole": false
         },
+        {
+            "name": "REAPER MacOS cppdbg",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/Applications/REAPER.app/Contents/MacOS/REAPER",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "lldb"
+        },
     ]
 }

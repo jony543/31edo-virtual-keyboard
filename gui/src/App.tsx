@@ -1,16 +1,33 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import './App.css';
 import { usePluginEvent } from './utils/plugin';
 
+const root = 60;
+const firstNote = root - 29;
+const octave = 0;
+
 function App() {
   const notes = usePluginEvent("notes");
+  useEffect(() => {
+    if (!notes) return;
+    const notesArray = notes.split('').map((n: string) => n == '1');
+    notesArray.forEach((note: string, index: number) => {
+      const reversedIndex = notesArray.length - index - 1;
+      const distanceFromRoot = reversedIndex - root;
+      const keyId = distanceFromRoot + firstNote + octave * 31;
+      if (note) {
+        document.getElementById(`note${keyId}`)?.classList.add('press');
+      } else {
+        document.getElementById(`note${keyId}`)?.classList.remove('press');
+      }
+    });
+  }, [notes]);
   return (
     <>
     <h2>31-EDO Keyboard</h2>
-    <p>{notes}</p>
     <div className="keyboard">
       <div className="ivory" id="note0">
-        <label><span className="note">C</span></label>
+        <label><span className="note">C{3 +octave}</span></label>
         <div className="purpleheart right" id="note1">
           <label><span className="note">C</span><span className="ssh"></span></label>
           <div className="ebony right" id="note2">
@@ -93,7 +110,7 @@ function App() {
           <label><span className="note">B</span><span className="ssh"></span></label>
         </div>
       </div><div className="ivory" id="note31">
-        <label><span className="note">C</span></label>
+        <label><span className="note">C{4 + octave}</span></label>
         <div className="purpleheart left" id="note30">
           <label><span className="note">C</span><span className="sfl"></span></label>
         </div>
@@ -179,7 +196,7 @@ function App() {
           <label><span className="note">B</span><span className="ssh"></span></label>
         </div>
       </div><div className="ivory" id="note62">
-        <label><span className="note">C</span></label>
+        <label><span className="note">C{5 + octave}</span></label>
         <div className="purpleheart left" id="note61">
           <label><span className="note">C</span><span className="sfl"></span></label>
         </div>

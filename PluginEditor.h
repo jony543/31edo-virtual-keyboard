@@ -42,7 +42,7 @@ public:
 
     void changeListenerCallback (ChangeBroadcaster* source) override {
         ignoreUnused(source);
-        webComponent.emitEventIfBrowserIsVisible("notes", processorRef.notes.toString(16));
+        webComponent.emitEventIfBrowserIsVisible("notes", processorRef.notes.toString(2, 128));
     }
 
 private:
@@ -139,16 +139,13 @@ std::optional<WebBrowserComponent::Resource> WebViewPluginAudioProcessorEditor::
     return std::nullopt;
 }
 
-#if JUCE_ANDROID
-// The localhost is available on this address to the emulator
-const String localDevServerAddress = "http://10.0.2.2:3000/";
-#else
 const String localDevServerAddress = "http://localhost:3000/";
-#endif
-
-bool SinglePageBrowser::pageAboutToLoad (const String& newURL)
-{
-    return newURL == localDevServerAddress || newURL == getResourceProviderRoot();
+bool SinglePageBrowser::pageAboutToLoad (const String &newURL) {
+    #if JUCE_DEBUG
+            return newURL == localDevServerAddress;
+    #else
+            return newURL == getResourceProviderRoot();
+    #endif
 }
 
 //==============================================================================
@@ -158,8 +155,11 @@ WebViewPluginAudioProcessorEditor::WebViewPluginAudioProcessorEditor (PluginProc
     processorRef.addChangeListener(this);
     addAndMakeVisible (webComponent);
 
-    // webComponent.goToURL (localDevServerAddress);
-    webComponent.goToURL (WebBrowserComponent::getResourceProviderRoot());
+#if JUCE_DEBUG
+    webComponent.goToURL(localDevServerAddress);
+#else
+    webComponent.goToURL(WebBrowserComponent::getResourceProviderRoot());
+#endif
 
     setSize (1500, 400);
 }
