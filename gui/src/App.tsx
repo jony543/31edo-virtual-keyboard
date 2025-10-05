@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import './App.css';
 import { usePluginEvent } from './utils/plugin';
+import { getJuceNativeFunction } from './utils/juce';
+
+const openUrl = getJuceNativeFunction("openUrl");
 
 const root = 60;
 const firstNote = root - 29;
@@ -203,8 +206,7 @@ function App() {
       </div>
     </div>
     <div id="credits">
-      Piano samples courtesy of the 
-      <a href="http://theremin.music.uiowa.edu/MISpiano.html">University of Iowa Electronic Music Studios</a> 
+      UI designed by <a href="#" onClick={() => openUrl("https://github.com/girapet/31edo")}>girapet</a> 
     </div>
     </>
   );

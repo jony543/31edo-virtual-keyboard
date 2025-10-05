@@ -30,6 +30,8 @@ target_compile_definitions(VirtualKetboard31EDO
         JUCE_VST3_CAN_REPLACE_VST2=0)
 
 juce_add_binary_data(AudioPluginData SOURCES gui/gui.zip)
+add_custom_target (zip-gui COMMAND cd ../gui && npm install && npm run build && npm run zip)
+add_dependencies(AudioPluginData zip-gui)
 
 target_link_libraries(VirtualKetboard31EDO
     PRIVATE

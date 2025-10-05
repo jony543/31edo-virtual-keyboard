@@ -56,15 +56,16 @@ private:
                                                                       .withUserDataFolder (File::getSpecialLocation (File::SpecialLocationType::tempDirectory)))
                                          .withNativeIntegrationEnabled()
                                          .withOptionsFrom (controlParameterIndexReceiver)
-                                         .withNativeFunction ("sayHello", [](auto& var, auto complete)
+                                         .withNativeFunction ("openUrl", [](auto& var, auto complete)
                                                               {
-                                                                  complete ("Hello " + var[0].toString());
+                                                                  complete ("Opening URL: " + var[0].toString());
+                                                                  URL url = URL(var[0].toString());
+                                                                  url.launchInDefaultBrowser();
                                                               })
                                          .withResourceProvider ([this] (const auto& url)
                                                                 {
                                                                     return getResource (url);
-                                                                },
-                                                                URL { localDevServerAddress }.getOrigin()) };
+                                                                }) };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (WebViewPluginAudioProcessorEditor)
 };
@@ -139,13 +140,8 @@ std::optional<WebBrowserComponent::Resource> WebViewPluginAudioProcessorEditor::
     return std::nullopt;
 }
 
-const String localDevServerAddress = "http://localhost:3000/";
 bool SinglePageBrowser::pageAboutToLoad (const String &newURL) {
-    #if JUCE_DEBUG
-            return newURL == localDevServerAddress;
-    #else
-            return newURL == getResourceProviderRoot();
-    #endif
+    return newURL == getResourceProviderRoot();
 }
 
 //==============================================================================
@@ -155,11 +151,7 @@ WebViewPluginAudioProcessorEditor::WebViewPluginAudioProcessorEditor (PluginProc
     processorRef.addChangeListener(this);
     addAndMakeVisible (webComponent);
 
-#if JUCE_DEBUG
-    webComponent.goToURL(localDevServerAddress);
-#else
     webComponent.goToURL(WebBrowserComponent::getResourceProviderRoot());
-#endif
 
     setSize (1500, 400);
 }
